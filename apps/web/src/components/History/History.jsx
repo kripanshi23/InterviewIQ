@@ -66,32 +66,39 @@ export default function History() {
             <div
               key={i}
               className={`qa-item card ${expanded === i ? 'qa-item--open' : ''}`}
-              onClick={() => setExpanded(expanded === i ? null : i)}
             >
-              <div className="qa-item-top">
+              <button
+                type="button"
+                className="qa-item-top"
+                aria-expanded={expanded === i}
+                aria-controls={`qa-details-${i}`}
+                onClick={() => setExpanded(expanded === i ? null : i)}
+              >
                 <span className="qa-num">{i + 1}</span>
-                <div className="qa-preview">
-                  <p className="qa-q-text">{qa.question}</p>
-                  <div className="qa-item-meta">
+                <span className="qa-preview">
+                  <span className="qa-q-text">{qa.question}</span>
+                  <span className="qa-item-meta">
                     {qa.type && <span className="tag">{qa.type}</span>}
                     <span className="qa-time">{new Date(qa.timestamp).toLocaleTimeString()}</span>
-                  </div>
-                </div>
+                  </span>
+                </span>
                 <span className={`qa-chevron ${expanded === i ? 'qa-chevron--open' : ''}`}>›</span>
-              </div>
+              </button>
 
-              {expanded === i && (
-                <div className="qa-item-body animate-in">
-                  <div className="qa-section">
-                    <h4>Question</h4>
-                    <p>{qa.question}</p>
-                  </div>
-                  <div className="qa-section">
-                    <h4>Answer</h4>
-                    <p className="qa-answer">{qa.answer}</p>
-                  </div>
+              <div
+                id={`qa-details-${i}`}
+                className={`qa-item-body ${expanded === i ? 'animate-in' : ''}`}
+                hidden={expanded !== i}
+              >
+                <div className="qa-section">
+                  <h4>Question</h4>
+                  <p>{qa.question}</p>
                 </div>
-              )}
+                <div className="qa-section">
+                  <h4>Answer</h4>
+                  <p className="qa-answer">{qa.answer}</p>
+                </div>
+              </div>
             </div>
           ))
         )}
